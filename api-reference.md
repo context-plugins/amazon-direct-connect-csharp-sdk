@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,30 @@ catch (ApiException<AcceptDirectConnectGatewayAssociationProposalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AcceptDirectConnectGatewayAssociationProposalAsResult(
+    new AcceptDirectConnectGatewayAssociationProposalOperationRequest
+    {
+        XAmzTarget = XAmzTarget.OvertureServiceAcceptDirectConnectGatewayAssociationProposal,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +94,8 @@ catch (ApiException<AcceptDirectConnectGatewayAssociationProposalError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AcceptDirectConnectGatewayAssociationProposalError](src/AmazonDirectConnect/Errors/AcceptDirectConnectGatewayAssociationProposalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AcceptDirectConnectGatewayAssociationProposalError&gt;&gt; AcceptDirectConnectGatewayAssociationProposalAsResult(AcceptDirectConnectGatewayAssociationProposalOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -120,6 +146,30 @@ catch (ApiException<AllocateConnectionOnInterconnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AllocateConnectionOnInterconnectAsResult(
+    new AllocateConnectionOnInterconnectOperationRequest
+    {
+        XAmzTarget = XAmzTargetAllocateConnectionOnInterconnect.OvertureServiceAllocateConnectionOnInterconnect,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -138,6 +188,8 @@ catch (ApiException<AllocateConnectionOnInterconnectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocateConnectionOnInterconnectError](src/AmazonDirectConnect/Errors/AllocateConnectionOnInterconnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocateConnectionOnInterconnectError&gt;&gt; AllocateConnectionOnInterconnectAsResult(AllocateConnectionOnInterconnectOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -188,6 +240,29 @@ catch (ApiException<AllocateHostedConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AllocateHostedConnectionAsResult(new AllocateHostedConnectionOperationRequest
+{
+    XAmzTarget = XAmzTargetAllocateHostedConnection.OvertureServiceAllocateHostedConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -206,6 +281,8 @@ catch (ApiException<AllocateHostedConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocateHostedConnectionError](src/AmazonDirectConnect/Errors/AllocateHostedConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocateHostedConnectionError&gt;&gt; AllocateHostedConnectionAsResult(AllocateHostedConnectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -256,6 +333,30 @@ catch (ApiException<AllocatePrivateVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AllocatePrivateVirtualInterfaceAsResult(
+    new AllocatePrivateVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAllocatePrivateVirtualInterface.OvertureServiceAllocatePrivateVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -274,6 +375,8 @@ catch (ApiException<AllocatePrivateVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocatePrivateVirtualInterfaceError](src/AmazonDirectConnect/Errors/AllocatePrivateVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocatePrivateVirtualInterfaceError&gt;&gt; AllocatePrivateVirtualInterfaceAsResult(AllocatePrivateVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -324,6 +427,30 @@ catch (ApiException<AllocatePublicVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AllocatePublicVirtualInterfaceAsResult(
+    new AllocatePublicVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAllocatePublicVirtualInterface.OvertureServiceAllocatePublicVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -342,6 +469,8 @@ catch (ApiException<AllocatePublicVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocatePublicVirtualInterfaceError](src/AmazonDirectConnect/Errors/AllocatePublicVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocatePublicVirtualInterfaceError&gt;&gt; AllocatePublicVirtualInterfaceAsResult(AllocatePublicVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +521,30 @@ catch (ApiException<AllocateTransitVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AllocateTransitVirtualInterfaceAsResult(
+    new AllocateTransitVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAllocateTransitVirtualInterface.OvertureServiceAllocateTransitVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +563,8 @@ catch (ApiException<AllocateTransitVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocateTransitVirtualInterfaceError](src/AmazonDirectConnect/Errors/AllocateTransitVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocateTransitVirtualInterfaceError&gt;&gt; AllocateTransitVirtualInterfaceAsResult(AllocateTransitVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -460,6 +615,30 @@ catch (ApiException<AssociateConnectionWithLagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AssociateConnectionWithLagAsResult(
+    new AssociateConnectionWithLagOperationRequest
+    {
+        XAmzTarget = XAmzTargetAssociateConnectionWithLag.OvertureServiceAssociateConnectionWithLag,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -478,6 +657,8 @@ catch (ApiException<AssociateConnectionWithLagError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateConnectionWithLagError](src/AmazonDirectConnect/Errors/AssociateConnectionWithLagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateConnectionWithLagError&gt;&gt; AssociateConnectionWithLagAsResult(AssociateConnectionWithLagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -528,6 +709,30 @@ catch (ApiException<AssociateHostedConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AssociateHostedConnectionAsResult(
+    new AssociateHostedConnectionOperationRequest
+    {
+        XAmzTarget = XAmzTargetAssociateHostedConnection.OvertureServiceAssociateHostedConnection,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -546,6 +751,8 @@ catch (ApiException<AssociateHostedConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateHostedConnectionError](src/AmazonDirectConnect/Errors/AssociateHostedConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateHostedConnectionError&gt;&gt; AssociateHostedConnectionAsResult(AssociateHostedConnectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -596,6 +803,29 @@ catch (ApiException<AssociateMacSecKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AssociateMacSecKeyAsResult(new AssociateMacSecKeyOperationRequest
+{
+    XAmzTarget = XAmzTargetAssociateMacSecKey.OvertureServiceAssociateMacSecKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -614,6 +844,8 @@ catch (ApiException<AssociateMacSecKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateMacSecKeyError](src/AmazonDirectConnect/Errors/AssociateMacSecKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateMacSecKeyError&gt;&gt; AssociateMacSecKeyAsResult(AssociateMacSecKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -664,6 +896,30 @@ catch (ApiException<AssociateVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.AssociateVirtualInterfaceAsResult(
+    new AssociateVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetAssociateVirtualInterface.OvertureServiceAssociateVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -682,6 +938,8 @@ catch (ApiException<AssociateVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateVirtualInterfaceError](src/AmazonDirectConnect/Errors/AssociateVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateVirtualInterfaceError&gt;&gt; AssociateVirtualInterfaceAsResult(AssociateVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -732,6 +990,29 @@ catch (ApiException<ConfirmConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.ConfirmConnectionAsResult(new ConfirmConnectionOperationRequest
+{
+    XAmzTarget = XAmzTargetConfirmConnection.OvertureServiceConfirmConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -750,6 +1031,8 @@ catch (ApiException<ConfirmConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmConnectionError](src/AmazonDirectConnect/Errors/ConfirmConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmConnectionError&gt;&gt; ConfirmConnectionAsResult(ConfirmConnectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -800,6 +1083,29 @@ catch (ApiException<ConfirmCustomerAgreementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.ConfirmCustomerAgreementAsResult(new ConfirmCustomerAgreementOperationRequest
+{
+    XAmzTarget = XAmzTargetConfirmCustomerAgreement.OvertureServiceConfirmCustomerAgreement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -818,6 +1124,8 @@ catch (ApiException<ConfirmCustomerAgreementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmCustomerAgreementError](src/AmazonDirectConnect/Errors/ConfirmCustomerAgreementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmCustomerAgreementError&gt;&gt; ConfirmCustomerAgreementAsResult(ConfirmCustomerAgreementOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -868,6 +1176,30 @@ catch (ApiException<ConfirmPrivateVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.ConfirmPrivateVirtualInterfaceAsResult(
+    new ConfirmPrivateVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetConfirmPrivateVirtualInterface.OvertureServiceConfirmPrivateVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -886,6 +1218,8 @@ catch (ApiException<ConfirmPrivateVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmPrivateVirtualInterfaceError](src/AmazonDirectConnect/Errors/ConfirmPrivateVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmPrivateVirtualInterfaceError&gt;&gt; ConfirmPrivateVirtualInterfaceAsResult(ConfirmPrivateVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -936,6 +1270,30 @@ catch (ApiException<ConfirmPublicVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.ConfirmPublicVirtualInterfaceAsResult(
+    new ConfirmPublicVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetConfirmPublicVirtualInterface.OvertureServiceConfirmPublicVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -954,6 +1312,8 @@ catch (ApiException<ConfirmPublicVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmPublicVirtualInterfaceError](src/AmazonDirectConnect/Errors/ConfirmPublicVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmPublicVirtualInterfaceError&gt;&gt; ConfirmPublicVirtualInterfaceAsResult(ConfirmPublicVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1004,6 +1364,30 @@ catch (ApiException<ConfirmTransitVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.ConfirmTransitVirtualInterfaceAsResult(
+    new ConfirmTransitVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetConfirmTransitVirtualInterface.OvertureServiceConfirmTransitVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1022,6 +1406,8 @@ catch (ApiException<ConfirmTransitVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmTransitVirtualInterfaceError](src/AmazonDirectConnect/Errors/ConfirmTransitVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmTransitVirtualInterfaceError&gt;&gt; ConfirmTransitVirtualInterfaceAsResult(ConfirmTransitVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1072,6 +1458,29 @@ catch (ApiException<CreateBgpPeerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateBgpPeerAsResult(new CreateBgpPeerOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateBgpPeer.OvertureServiceCreateBgpPeer,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1090,6 +1499,8 @@ catch (ApiException<CreateBgpPeerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateBgpPeerError](src/AmazonDirectConnect/Errors/CreateBgpPeerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateBgpPeerError&gt;&gt; CreateBgpPeerAsResult(CreateBgpPeerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1140,6 +1551,29 @@ catch (ApiException<CreateConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateConnectionAsResult(new CreateConnectionOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateConnection.OvertureServiceCreateConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1158,6 +1592,8 @@ catch (ApiException<CreateConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateConnectionError](src/AmazonDirectConnect/Errors/CreateConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateConnectionError&gt;&gt; CreateConnectionAsResult(CreateConnectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1208,6 +1644,30 @@ catch (ApiException<CreateDirectConnectGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateDirectConnectGatewayAsResult(
+    new CreateDirectConnectGatewayOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreateDirectConnectGateway.OvertureServiceCreateDirectConnectGateway,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1226,6 +1686,8 @@ catch (ApiException<CreateDirectConnectGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDirectConnectGatewayError](src/AmazonDirectConnect/Errors/CreateDirectConnectGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDirectConnectGatewayError&gt;&gt; CreateDirectConnectGatewayAsResult(CreateDirectConnectGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1277,6 +1739,30 @@ catch (ApiException<CreateDirectConnectGatewayAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateDirectConnectGatewayAssociationAsResult(
+    new CreateDirectConnectGatewayAssociationOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreateDirectConnectGatewayAssociation.OvertureServiceCreateDirectConnectGatewayAssociation,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1295,6 +1781,8 @@ catch (ApiException<CreateDirectConnectGatewayAssociationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDirectConnectGatewayAssociationError](src/AmazonDirectConnect/Errors/CreateDirectConnectGatewayAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDirectConnectGatewayAssociationError&gt;&gt; CreateDirectConnectGatewayAssociationAsResult(CreateDirectConnectGatewayAssociationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1346,6 +1834,30 @@ catch (ApiException<CreateDirectConnectGatewayAssociationProposalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateDirectConnectGatewayAssociationProposalAsResult(
+    new CreateDirectConnectGatewayAssociationProposalOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreateDirectConnectGatewayAssociationProposal.OvertureServiceCreateDirectConnectGatewayAssociationProposal,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1364,6 +1876,8 @@ catch (ApiException<CreateDirectConnectGatewayAssociationProposalError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateDirectConnectGatewayAssociationProposalError](src/AmazonDirectConnect/Errors/CreateDirectConnectGatewayAssociationProposalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDirectConnectGatewayAssociationProposalError&gt;&gt; CreateDirectConnectGatewayAssociationProposalAsResult(CreateDirectConnectGatewayAssociationProposalOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1414,6 +1928,29 @@ catch (ApiException<CreateInterconnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateInterconnectAsResult(new CreateInterconnectOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateInterconnect.OvertureServiceCreateInterconnect,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1432,6 +1969,8 @@ catch (ApiException<CreateInterconnectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateInterconnectError](src/AmazonDirectConnect/Errors/CreateInterconnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateInterconnectError&gt;&gt; CreateInterconnectAsResult(CreateInterconnectOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1482,6 +2021,29 @@ catch (ApiException<CreateLagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateLagAsResult(new CreateLagOperationRequest
+{
+    XAmzTarget = XAmzTargetCreateLag.OvertureServiceCreateLag,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1500,6 +2062,8 @@ catch (ApiException<CreateLagError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateLagError](src/AmazonDirectConnect/Errors/CreateLagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateLagError&gt;&gt; CreateLagAsResult(CreateLagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1550,6 +2114,30 @@ catch (ApiException<CreatePrivateVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreatePrivateVirtualInterfaceAsResult(
+    new CreatePrivateVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreatePrivateVirtualInterface.OvertureServiceCreatePrivateVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1568,6 +2156,8 @@ catch (ApiException<CreatePrivateVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreatePrivateVirtualInterfaceError](src/AmazonDirectConnect/Errors/CreatePrivateVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePrivateVirtualInterfaceError&gt;&gt; CreatePrivateVirtualInterfaceAsResult(CreatePrivateVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1618,6 +2208,30 @@ catch (ApiException<CreatePublicVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreatePublicVirtualInterfaceAsResult(
+    new CreatePublicVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreatePublicVirtualInterface.OvertureServiceCreatePublicVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1636,6 +2250,8 @@ catch (ApiException<CreatePublicVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreatePublicVirtualInterfaceError](src/AmazonDirectConnect/Errors/CreatePublicVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePublicVirtualInterfaceError&gt;&gt; CreatePublicVirtualInterfaceAsResult(CreatePublicVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1686,6 +2302,30 @@ catch (ApiException<CreateTransitVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.CreateTransitVirtualInterfaceAsResult(
+    new CreateTransitVirtualInterfaceOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreateTransitVirtualInterface.OvertureServiceCreateTransitVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1704,6 +2344,8 @@ catch (ApiException<CreateTransitVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateTransitVirtualInterfaceError](src/AmazonDirectConnect/Errors/CreateTransitVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateTransitVirtualInterfaceError&gt;&gt; CreateTransitVirtualInterfaceAsResult(CreateTransitVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1754,6 +2396,29 @@ catch (ApiException<DeleteBgpPeerError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteBgpPeerAsResult(new DeleteBgpPeerOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteBgpPeer.OvertureServiceDeleteBgpPeer,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1772,6 +2437,8 @@ catch (ApiException<DeleteBgpPeerError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteBgpPeerError](src/AmazonDirectConnect/Errors/DeleteBgpPeerError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteBgpPeerError&gt;&gt; DeleteBgpPeerAsResult(DeleteBgpPeerOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1822,6 +2489,29 @@ catch (ApiException<DeleteConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteConnectionAsResult(new DeleteConnectionOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteConnection.OvertureServiceDeleteConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1840,6 +2530,8 @@ catch (ApiException<DeleteConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectionError](src/AmazonDirectConnect/Errors/DeleteConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteConnectionError&gt;&gt; DeleteConnectionAsResult(DeleteConnectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1890,6 +2582,30 @@ catch (ApiException<DeleteDirectConnectGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteDirectConnectGatewayAsResult(
+    new DeleteDirectConnectGatewayOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteDirectConnectGateway.OvertureServiceDeleteDirectConnectGateway,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1908,6 +2624,8 @@ catch (ApiException<DeleteDirectConnectGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDirectConnectGatewayError](src/AmazonDirectConnect/Errors/DeleteDirectConnectGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDirectConnectGatewayError&gt;&gt; DeleteDirectConnectGatewayAsResult(DeleteDirectConnectGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1959,6 +2677,30 @@ catch (ApiException<DeleteDirectConnectGatewayAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteDirectConnectGatewayAssociationAsResult(
+    new DeleteDirectConnectGatewayAssociationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteDirectConnectGatewayAssociation.OvertureServiceDeleteDirectConnectGatewayAssociation,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1977,6 +2719,8 @@ catch (ApiException<DeleteDirectConnectGatewayAssociationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDirectConnectGatewayAssociationError](src/AmazonDirectConnect/Errors/DeleteDirectConnectGatewayAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDirectConnectGatewayAssociationError&gt;&gt; DeleteDirectConnectGatewayAssociationAsResult(DeleteDirectConnectGatewayAssociationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2028,6 +2772,30 @@ catch (ApiException<DeleteDirectConnectGatewayAssociationProposalError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteDirectConnectGatewayAssociationProposalAsResult(
+    new DeleteDirectConnectGatewayAssociationProposalOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteDirectConnectGatewayAssociationProposal.OvertureServiceDeleteDirectConnectGatewayAssociationProposal,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2046,6 +2814,8 @@ catch (ApiException<DeleteDirectConnectGatewayAssociationProposalError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteDirectConnectGatewayAssociationProposalError](src/AmazonDirectConnect/Errors/DeleteDirectConnectGatewayAssociationProposalError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDirectConnectGatewayAssociationProposalError&gt;&gt; DeleteDirectConnectGatewayAssociationProposalAsResult(DeleteDirectConnectGatewayAssociationProposalOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2096,6 +2866,29 @@ catch (ApiException<DeleteInterconnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteInterconnectAsResult(new DeleteInterconnectOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteInterconnect.OvertureServiceDeleteInterconnect,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2114,6 +2907,8 @@ catch (ApiException<DeleteInterconnectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteInterconnectError](src/AmazonDirectConnect/Errors/DeleteInterconnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteInterconnectError&gt;&gt; DeleteInterconnectAsResult(DeleteInterconnectOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2164,6 +2959,29 @@ catch (ApiException<DeleteLagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteLagAsResult(new DeleteLagOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteLag.OvertureServiceDeleteLag,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2182,6 +3000,8 @@ catch (ApiException<DeleteLagError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteLagError](src/AmazonDirectConnect/Errors/DeleteLagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteLagError&gt;&gt; DeleteLagAsResult(DeleteLagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2232,6 +3052,29 @@ catch (ApiException<DeleteVirtualInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DeleteVirtualInterfaceAsResult(new DeleteVirtualInterfaceOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteVirtualInterface.OvertureServiceDeleteVirtualInterface,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2250,6 +3093,8 @@ catch (ApiException<DeleteVirtualInterfaceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteVirtualInterfaceError](src/AmazonDirectConnect/Errors/DeleteVirtualInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteVirtualInterfaceError&gt;&gt; DeleteVirtualInterfaceAsResult(DeleteVirtualInterfaceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2300,6 +3145,29 @@ catch (ApiException<DescribeConnectionLoaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeConnectionLoaAsResult(new DescribeConnectionLoaOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeConnectionLoa.OvertureServiceDescribeConnectionLoa,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2318,6 +3186,8 @@ catch (ApiException<DescribeConnectionLoaError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectionLoaError](src/AmazonDirectConnect/Errors/DescribeConnectionLoaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeConnectionLoaError&gt;&gt; DescribeConnectionLoaAsResult(DescribeConnectionLoaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2368,6 +3238,29 @@ catch (ApiException<DescribeConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeConnectionsAsResult(new DescribeConnectionsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeConnections.OvertureServiceDescribeConnections,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2386,6 +3279,8 @@ catch (ApiException<DescribeConnectionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectionsError](src/AmazonDirectConnect/Errors/DescribeConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeConnectionsError&gt;&gt; DescribeConnectionsAsResult(DescribeConnectionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2437,6 +3332,30 @@ catch (ApiException<DescribeConnectionsOnInterconnectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeConnectionsOnInterconnectAsResult(
+    new DescribeConnectionsOnInterconnectOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeConnectionsOnInterconnect.OvertureServiceDescribeConnectionsOnInterconnect,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2455,6 +3374,8 @@ catch (ApiException<DescribeConnectionsOnInterconnectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectionsOnInterconnectError](src/AmazonDirectConnect/Errors/DescribeConnectionsOnInterconnectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeConnectionsOnInterconnectError&gt;&gt; DescribeConnectionsOnInterconnectAsResult(DescribeConnectionsOnInterconnectOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2505,6 +3426,29 @@ catch (ApiException<DescribeCustomerMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeCustomerMetadataAsResult(new DescribeCustomerMetadataRequest
+{
+    XAmzTarget = XAmzTargetDescribeCustomerMetadata.OvertureServiceDescribeCustomerMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2523,6 +3467,8 @@ catch (ApiException<DescribeCustomerMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeCustomerMetadataError](src/AmazonDirectConnect/Errors/DescribeCustomerMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCustomerMetadataError&gt;&gt; DescribeCustomerMetadataAsResult(DescribeCustomerMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2574,6 +3520,30 @@ catch (ApiException<DescribeDirectConnectGatewayAssociationProposalsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeDirectConnectGatewayAssociationProposalsAsResult(
+    new DescribeDirectConnectGatewayAssociationProposalsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeDirectConnectGatewayAssociationProposals.OvertureServiceDescribeDirectConnectGatewayAssociationProposals,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2592,6 +3562,8 @@ catch (ApiException<DescribeDirectConnectGatewayAssociationProposalsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDirectConnectGatewayAssociationProposalsError](src/AmazonDirectConnect/Errors/DescribeDirectConnectGatewayAssociationProposalsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDirectConnectGatewayAssociationProposalsError&gt;&gt; DescribeDirectConnectGatewayAssociationProposalsAsResult(DescribeDirectConnectGatewayAssociationProposalsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2643,6 +3615,30 @@ catch (ApiException<DescribeDirectConnectGatewayAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeDirectConnectGatewayAssociationsAsResult(
+    new DescribeDirectConnectGatewayAssociationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeDirectConnectGatewayAssociations.OvertureServiceDescribeDirectConnectGatewayAssociations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2661,6 +3657,8 @@ catch (ApiException<DescribeDirectConnectGatewayAssociationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDirectConnectGatewayAssociationsError](src/AmazonDirectConnect/Errors/DescribeDirectConnectGatewayAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDirectConnectGatewayAssociationsError&gt;&gt; DescribeDirectConnectGatewayAssociationsAsResult(DescribeDirectConnectGatewayAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2712,6 +3710,30 @@ catch (ApiException<DescribeDirectConnectGatewayAttachmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeDirectConnectGatewayAttachmentsAsResult(
+    new DescribeDirectConnectGatewayAttachmentsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeDirectConnectGatewayAttachments.OvertureServiceDescribeDirectConnectGatewayAttachments,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2730,6 +3752,8 @@ catch (ApiException<DescribeDirectConnectGatewayAttachmentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDirectConnectGatewayAttachmentsError](src/AmazonDirectConnect/Errors/DescribeDirectConnectGatewayAttachmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDirectConnectGatewayAttachmentsError&gt;&gt; DescribeDirectConnectGatewayAttachmentsAsResult(DescribeDirectConnectGatewayAttachmentsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2780,6 +3804,30 @@ catch (ApiException<DescribeDirectConnectGatewaysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeDirectConnectGatewaysAsResult(
+    new DescribeDirectConnectGatewaysOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeDirectConnectGateways.OvertureServiceDescribeDirectConnectGateways,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2798,6 +3846,8 @@ catch (ApiException<DescribeDirectConnectGatewaysError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeDirectConnectGatewaysError](src/AmazonDirectConnect/Errors/DescribeDirectConnectGatewaysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDirectConnectGatewaysError&gt;&gt; DescribeDirectConnectGatewaysAsResult(DescribeDirectConnectGatewaysOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2848,6 +3898,30 @@ catch (ApiException<DescribeHostedConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeHostedConnectionsAsResult(
+    new DescribeHostedConnectionsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeHostedConnections.OvertureServiceDescribeHostedConnections,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2866,6 +3940,8 @@ catch (ApiException<DescribeHostedConnectionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeHostedConnectionsError](src/AmazonDirectConnect/Errors/DescribeHostedConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeHostedConnectionsError&gt;&gt; DescribeHostedConnectionsAsResult(DescribeHostedConnectionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2916,6 +3992,29 @@ catch (ApiException<DescribeInterconnectLoaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeInterconnectLoaAsResult(new DescribeInterconnectLoaOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeInterconnectLoa.OvertureServiceDescribeInterconnectLoa,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2934,6 +4033,8 @@ catch (ApiException<DescribeInterconnectLoaError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeInterconnectLoaError](src/AmazonDirectConnect/Errors/DescribeInterconnectLoaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeInterconnectLoaError&gt;&gt; DescribeInterconnectLoaAsResult(DescribeInterconnectLoaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2984,6 +4085,29 @@ catch (ApiException<DescribeInterconnectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeInterconnectsAsResult(new DescribeInterconnectsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeInterconnects.OvertureServiceDescribeInterconnects,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3002,6 +4126,8 @@ catch (ApiException<DescribeInterconnectsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeInterconnectsError](src/AmazonDirectConnect/Errors/DescribeInterconnectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeInterconnectsError&gt;&gt; DescribeInterconnectsAsResult(DescribeInterconnectsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3052,6 +4178,29 @@ catch (ApiException<DescribeLagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeLagsAsResult(new DescribeLagsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLags.OvertureServiceDescribeLags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3070,6 +4219,8 @@ catch (ApiException<DescribeLagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeLagsError](src/AmazonDirectConnect/Errors/DescribeLagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLagsError&gt;&gt; DescribeLagsAsResult(DescribeLagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3120,6 +4271,29 @@ catch (ApiException<DescribeLoaError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeLoaAsResult(new DescribeLoaOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeLoa.OvertureServiceDescribeLoa,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3138,6 +4312,8 @@ catch (ApiException<DescribeLoaError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeLoaError](src/AmazonDirectConnect/Errors/DescribeLoaError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLoaError&gt;&gt; DescribeLoaAsResult(DescribeLoaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3188,6 +4364,29 @@ catch (ApiException<DescribeLocationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeLocationsAsResult(new DescribeLocationsRequest
+{
+    XAmzTarget = XAmzTargetDescribeLocations.OvertureServiceDescribeLocations,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3206,6 +4405,8 @@ catch (ApiException<DescribeLocationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeLocationsError](src/AmazonDirectConnect/Errors/DescribeLocationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeLocationsError&gt;&gt; DescribeLocationsAsResult(DescribeLocationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3256,6 +4457,30 @@ catch (ApiException<DescribeRouterConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeRouterConfigurationAsResult(
+    new DescribeRouterConfigurationOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeRouterConfiguration.OvertureServiceDescribeRouterConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3274,6 +4499,8 @@ catch (ApiException<DescribeRouterConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeRouterConfigurationError](src/AmazonDirectConnect/Errors/DescribeRouterConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeRouterConfigurationError&gt;&gt; DescribeRouterConfigurationAsResult(DescribeRouterConfigurationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3324,6 +4551,29 @@ catch (ApiException<DescribeTagsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeTagsAsResult(new DescribeTagsOperationRequest
+{
+    XAmzTarget = XAmzTargetDescribeTags.OvertureServiceDescribeTags,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3342,6 +4592,8 @@ catch (ApiException<DescribeTagsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeTagsError](src/AmazonDirectConnect/Errors/DescribeTagsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTagsError&gt;&gt; DescribeTagsAsResult(DescribeTagsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3392,6 +4644,29 @@ catch (ApiException<DescribeVirtualGatewaysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeVirtualGatewaysAsResult(new DescribeVirtualGatewaysRequest
+{
+    XAmzTarget = XAmzTargetDescribeVirtualGateways.OvertureServiceDescribeVirtualGateways,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3410,6 +4685,8 @@ catch (ApiException<DescribeVirtualGatewaysError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeVirtualGatewaysError](src/AmazonDirectConnect/Errors/DescribeVirtualGatewaysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeVirtualGatewaysError&gt;&gt; DescribeVirtualGatewaysAsResult(DescribeVirtualGatewaysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3460,6 +4737,30 @@ catch (ApiException<DescribeVirtualInterfacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DescribeVirtualInterfacesAsResult(
+    new DescribeVirtualInterfacesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeVirtualInterfaces.OvertureServiceDescribeVirtualInterfaces,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3478,6 +4779,8 @@ catch (ApiException<DescribeVirtualInterfacesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DescribeVirtualInterfacesError](src/AmazonDirectConnect/Errors/DescribeVirtualInterfacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeVirtualInterfacesError&gt;&gt; DescribeVirtualInterfacesAsResult(DescribeVirtualInterfacesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3528,6 +4831,30 @@ catch (ApiException<DisassociateConnectionFromLagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DisassociateConnectionFromLagAsResult(
+    new DisassociateConnectionFromLagOperationRequest
+    {
+        XAmzTarget = XAmzTargetDisassociateConnectionFromLag.OvertureServiceDisassociateConnectionFromLag,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3546,6 +4873,8 @@ catch (ApiException<DisassociateConnectionFromLagError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateConnectionFromLagError](src/AmazonDirectConnect/Errors/DisassociateConnectionFromLagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateConnectionFromLagError&gt;&gt; DisassociateConnectionFromLagAsResult(DisassociateConnectionFromLagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3596,6 +4925,29 @@ catch (ApiException<DisassociateMacSecKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.DisassociateMacSecKeyAsResult(new DisassociateMacSecKeyOperationRequest
+{
+    XAmzTarget = XAmzTargetDisassociateMacSecKey.OvertureServiceDisassociateMacSecKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3614,6 +4966,8 @@ catch (ApiException<DisassociateMacSecKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateMacSecKeyError](src/AmazonDirectConnect/Errors/DisassociateMacSecKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateMacSecKeyError&gt;&gt; DisassociateMacSecKeyAsResult(DisassociateMacSecKeyOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3664,6 +5018,30 @@ catch (ApiException<ListVirtualInterfaceTestHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.ListVirtualInterfaceTestHistoryAsResult(
+    new ListVirtualInterfaceTestHistoryOperationRequest
+    {
+        XAmzTarget = XAmzTargetListVirtualInterfaceTestHistory.OvertureServiceListVirtualInterfaceTestHistory,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3682,6 +5060,8 @@ catch (ApiException<ListVirtualInterfaceTestHistoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ListVirtualInterfaceTestHistoryError](src/AmazonDirectConnect/Errors/ListVirtualInterfaceTestHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListVirtualInterfaceTestHistoryError&gt;&gt; ListVirtualInterfaceTestHistoryAsResult(ListVirtualInterfaceTestHistoryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3732,6 +5112,29 @@ catch (ApiException<StartBgpFailoverTestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.StartBgpFailoverTestAsResult(new StartBgpFailoverTestOperationRequest
+{
+    XAmzTarget = XAmzTargetStartBgpFailoverTest.OvertureServiceStartBgpFailoverTest,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3750,6 +5153,8 @@ catch (ApiException<StartBgpFailoverTestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[StartBgpFailoverTestError](src/AmazonDirectConnect/Errors/StartBgpFailoverTestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartBgpFailoverTestError&gt;&gt; StartBgpFailoverTestAsResult(StartBgpFailoverTestOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3800,6 +5205,29 @@ catch (ApiException<StopBgpFailoverTestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.StopBgpFailoverTestAsResult(new StopBgpFailoverTestOperationRequest
+{
+    XAmzTarget = XAmzTargetStopBgpFailoverTest.OvertureServiceStopBgpFailoverTest,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3818,6 +5246,8 @@ catch (ApiException<StopBgpFailoverTestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[StopBgpFailoverTestError](src/AmazonDirectConnect/Errors/StopBgpFailoverTestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopBgpFailoverTestError&gt;&gt; StopBgpFailoverTestAsResult(StopBgpFailoverTestOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3868,6 +5298,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.TagResourceAsResult(new TagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetTagResource.OvertureServiceTagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3886,6 +5339,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonDirectConnect/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3936,6 +5391,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.UntagResourceAsResult(new UntagResourceOperationRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.OvertureServiceUntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3954,6 +5432,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonDirectConnect/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4004,6 +5484,29 @@ catch (ApiException<UpdateConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.UpdateConnectionAsResult(new UpdateConnectionOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateConnection.OvertureServiceUpdateConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4022,6 +5525,8 @@ catch (ApiException<UpdateConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectionError](src/AmazonDirectConnect/Errors/UpdateConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateConnectionError&gt;&gt; UpdateConnectionAsResult(UpdateConnectionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4072,6 +5577,30 @@ catch (ApiException<UpdateDirectConnectGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.UpdateDirectConnectGatewayAsResult(
+    new UpdateDirectConnectGatewayOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateDirectConnectGateway.OvertureServiceUpdateDirectConnectGateway,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4090,6 +5619,8 @@ catch (ApiException<UpdateDirectConnectGatewayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDirectConnectGatewayError](src/AmazonDirectConnect/Errors/UpdateDirectConnectGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDirectConnectGatewayError&gt;&gt; UpdateDirectConnectGatewayAsResult(UpdateDirectConnectGatewayOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4141,6 +5672,30 @@ catch (ApiException<UpdateDirectConnectGatewayAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.UpdateDirectConnectGatewayAssociationAsResult(
+    new UpdateDirectConnectGatewayAssociationOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateDirectConnectGatewayAssociation.OvertureServiceUpdateDirectConnectGatewayAssociation,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4159,6 +5714,8 @@ catch (ApiException<UpdateDirectConnectGatewayAssociationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDirectConnectGatewayAssociationError](src/AmazonDirectConnect/Errors/UpdateDirectConnectGatewayAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDirectConnectGatewayAssociationError&gt;&gt; UpdateDirectConnectGatewayAssociationAsResult(UpdateDirectConnectGatewayAssociationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4209,6 +5766,29 @@ catch (ApiException<UpdateLagError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.UpdateLagAsResult(new UpdateLagOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateLag.OvertureServiceUpdateLag,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4227,6 +5807,8 @@ catch (ApiException<UpdateLagError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateLagError](src/AmazonDirectConnect/Errors/UpdateLagError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateLagError&gt;&gt; UpdateLagAsResult(UpdateLagOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4277,6 +5859,30 @@ catch (ApiException<UpdateVirtualInterfaceAttributesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDirectConnect.UpdateVirtualInterfaceAttributesAsResult(
+    new UpdateVirtualInterfaceAttributesOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateVirtualInterfaceAttributes.OvertureServiceUpdateVirtualInterfaceAttributes,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4295,6 +5901,8 @@ catch (ApiException<UpdateVirtualInterfaceAttributesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateVirtualInterfaceAttributesError](src/AmazonDirectConnect/Errors/UpdateVirtualInterfaceAttributesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateVirtualInterfaceAttributesError&gt;&gt; UpdateVirtualInterfaceAttributesAsResult(UpdateVirtualInterfaceAttributesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4349,6 +5957,30 @@ catch (ApiException<AllocateConnectionOnInterconnect2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AllocateConnectionOnInterconnect2AsResult(
+    new AllocateConnectionOnInterconnect2Request
+    {
+        XAmzTarget = XAmzTargetAllocateConnectionOnInterconnect.OvertureServiceAllocateConnectionOnInterconnect,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4367,6 +5999,8 @@ catch (ApiException<AllocateConnectionOnInterconnect2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocateConnectionOnInterconnect2Error](src/AmazonDirectConnect/Errors/AllocateConnectionOnInterconnect2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocateConnectionOnInterconnect2Error&gt;&gt; AllocateConnectionOnInterconnect2AsResult(AllocateConnectionOnInterconnect2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4417,6 +6051,29 @@ catch (ApiException<AllocateHostedConnection2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AllocateHostedConnection2AsResult(new AllocateHostedConnection2Request
+{
+    XAmzTarget = XAmzTargetAllocateHostedConnection.OvertureServiceAllocateHostedConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4435,6 +6092,8 @@ catch (ApiException<AllocateHostedConnection2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocateHostedConnection2Error](src/AmazonDirectConnect/Errors/AllocateHostedConnection2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocateHostedConnection2Error&gt;&gt; AllocateHostedConnection2AsResult(AllocateHostedConnection2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4485,6 +6144,30 @@ catch (ApiException<AllocatePrivateVirtualInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AllocatePrivateVirtualInterface2AsResult(
+    new AllocatePrivateVirtualInterface2Request
+    {
+        XAmzTarget = XAmzTargetAllocatePrivateVirtualInterface.OvertureServiceAllocatePrivateVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4503,6 +6186,8 @@ catch (ApiException<AllocatePrivateVirtualInterface2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocatePrivateVirtualInterface2Error](src/AmazonDirectConnect/Errors/AllocatePrivateVirtualInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocatePrivateVirtualInterface2Error&gt;&gt; AllocatePrivateVirtualInterface2AsResult(AllocatePrivateVirtualInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4553,6 +6238,29 @@ catch (ApiException<AllocatePublicVirtualInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AllocatePublicVirtualInterface2AsResult(new AllocatePublicVirtualInterface2Request
+{
+    XAmzTarget = XAmzTargetAllocatePublicVirtualInterface.OvertureServiceAllocatePublicVirtualInterface,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4571,6 +6279,8 @@ catch (ApiException<AllocatePublicVirtualInterface2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocatePublicVirtualInterface2Error](src/AmazonDirectConnect/Errors/AllocatePublicVirtualInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocatePublicVirtualInterface2Error&gt;&gt; AllocatePublicVirtualInterface2AsResult(AllocatePublicVirtualInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4621,6 +6331,30 @@ catch (ApiException<AllocateTransitVirtualInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AllocateTransitVirtualInterface2AsResult(
+    new AllocateTransitVirtualInterface2Request
+    {
+        XAmzTarget = XAmzTargetAllocateTransitVirtualInterface.OvertureServiceAllocateTransitVirtualInterface,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4639,6 +6373,8 @@ catch (ApiException<AllocateTransitVirtualInterface2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AllocateTransitVirtualInterface2Error](src/AmazonDirectConnect/Errors/AllocateTransitVirtualInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AllocateTransitVirtualInterface2Error&gt;&gt; AllocateTransitVirtualInterface2AsResult(AllocateTransitVirtualInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4690,6 +6426,30 @@ catch (ApiException<AssociateConnectionsToResiliencyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateConnectionsToResiliencyGroupAsResult(
+    new AssociateConnectionsToResiliencyGroupOperationRequest
+    {
+        XAmzTarget = XAmzTargetAssociateConnectionsToResiliencyGroup.OvertureServiceAssociateConnectionsToResiliencyGroup,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4708,6 +6468,8 @@ catch (ApiException<AssociateConnectionsToResiliencyGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[AssociateConnectionsToResiliencyGroupError](src/AmazonDirectConnect/Errors/AssociateConnectionsToResiliencyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateConnectionsToResiliencyGroupError&gt;&gt; AssociateConnectionsToResiliencyGroupAsResult(AssociateConnectionsToResiliencyGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4758,6 +6520,29 @@ catch (ApiException<ConfirmConnection2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ConfirmConnection2AsResult(new ConfirmConnection2Request
+{
+    XAmzTarget = XAmzTargetConfirmConnection.OvertureServiceConfirmConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4776,6 +6561,8 @@ catch (ApiException<ConfirmConnection2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmConnection2Error](src/AmazonDirectConnect/Errors/ConfirmConnection2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmConnection2Error&gt;&gt; ConfirmConnection2AsResult(ConfirmConnection2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4826,6 +6613,29 @@ catch (ApiException<ConfirmCustomerAgreement2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ConfirmCustomerAgreement2AsResult(new ConfirmCustomerAgreement2Request
+{
+    XAmzTarget = XAmzTargetConfirmCustomerAgreement.OvertureServiceConfirmCustomerAgreement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4844,6 +6654,8 @@ catch (ApiException<ConfirmCustomerAgreement2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmCustomerAgreement2Error](src/AmazonDirectConnect/Errors/ConfirmCustomerAgreement2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmCustomerAgreement2Error&gt;&gt; ConfirmCustomerAgreement2AsResult(ConfirmCustomerAgreement2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4894,6 +6706,29 @@ catch (ApiException<ConfirmPrivateVirtualInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ConfirmPrivateVirtualInterface2AsResult(new ConfirmPrivateVirtualInterface2Request
+{
+    XAmzTarget = XAmzTargetConfirmPrivateVirtualInterface.OvertureServiceConfirmPrivateVirtualInterface,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4912,6 +6747,8 @@ catch (ApiException<ConfirmPrivateVirtualInterface2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmPrivateVirtualInterface2Error](src/AmazonDirectConnect/Errors/ConfirmPrivateVirtualInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmPrivateVirtualInterface2Error&gt;&gt; ConfirmPrivateVirtualInterface2AsResult(ConfirmPrivateVirtualInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4962,6 +6799,29 @@ catch (ApiException<ConfirmPublicVirtualInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ConfirmPublicVirtualInterface2AsResult(new ConfirmPublicVirtualInterface2Request
+{
+    XAmzTarget = XAmzTargetConfirmPublicVirtualInterface.OvertureServiceConfirmPublicVirtualInterface,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4980,6 +6840,8 @@ catch (ApiException<ConfirmPublicVirtualInterface2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmPublicVirtualInterface2Error](src/AmazonDirectConnect/Errors/ConfirmPublicVirtualInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmPublicVirtualInterface2Error&gt;&gt; ConfirmPublicVirtualInterface2AsResult(ConfirmPublicVirtualInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5030,6 +6892,29 @@ catch (ApiException<ConfirmTransitVirtualInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ConfirmTransitVirtualInterface2AsResult(new ConfirmTransitVirtualInterface2Request
+{
+    XAmzTarget = XAmzTargetConfirmTransitVirtualInterface.OvertureServiceConfirmTransitVirtualInterface,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5048,6 +6933,8 @@ catch (ApiException<ConfirmTransitVirtualInterface2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ConfirmTransitVirtualInterface2Error](src/AmazonDirectConnect/Errors/ConfirmTransitVirtualInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ConfirmTransitVirtualInterface2Error&gt;&gt; ConfirmTransitVirtualInterface2AsResult(ConfirmTransitVirtualInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5099,6 +6986,30 @@ catch (ApiException<DisassociateConnectionsFromResiliencyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateConnectionsFromResiliencyGroupAsResult(
+    new DisassociateConnectionsFromResiliencyGroupOperationRequest
+    {
+        XAmzTarget = XAmzTargetDisassociateConnectionsFromResiliencyGroup.OvertureServiceDisassociateConnectionsFromResiliencyGroup,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5117,6 +7028,8 @@ catch (ApiException<DisassociateConnectionsFromResiliencyGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DisassociateConnectionsFromResiliencyGroupError](src/AmazonDirectConnect/Errors/DisassociateConnectionsFromResiliencyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateConnectionsFromResiliencyGroupError&gt;&gt; DisassociateConnectionsFromResiliencyGroupAsResult(DisassociateConnectionsFromResiliencyGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5167,6 +7080,30 @@ catch (ApiException<ListResiliencyGroupAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListResiliencyGroupAssociationsAsResult(
+    new ListResiliencyGroupAssociationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListResiliencyGroupAssociations.OvertureServiceListResiliencyGroupAssociations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5185,6 +7122,8 @@ catch (ApiException<ListResiliencyGroupAssociationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ListResiliencyGroupAssociationsError](src/AmazonDirectConnect/Errors/ListResiliencyGroupAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListResiliencyGroupAssociationsError&gt;&gt; ListResiliencyGroupAssociationsAsResult(ListResiliencyGroupAssociationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5235,6 +7174,29 @@ catch (ApiException<ListVirtualInterfaceRoutesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListVirtualInterfaceRoutesAsResult(new ListVirtualInterfaceRoutesOperationRequest
+{
+    XAmzTarget = XAmzTargetListVirtualInterfaceRoutes.OvertureServiceListVirtualInterfaceRoutes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5253,6 +7215,8 @@ catch (ApiException<ListVirtualInterfaceRoutesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ListVirtualInterfaceRoutesError](src/AmazonDirectConnect/Errors/ListVirtualInterfaceRoutesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListVirtualInterfaceRoutesError&gt;&gt; ListVirtualInterfaceRoutesAsResult(ListVirtualInterfaceRoutesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5303,6 +7267,30 @@ catch (ApiException<UpdateConnectionsBillingModeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateConnectionsBillingModeAsResult(
+    new UpdateConnectionsBillingModeOperationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateConnectionsBillingMode.OvertureServiceUpdateConnectionsBillingMode,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5321,6 +7309,8 @@ catch (ApiException<UpdateConnectionsBillingModeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateConnectionsBillingModeError](src/AmazonDirectConnect/Errors/UpdateConnectionsBillingModeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateConnectionsBillingModeError&gt;&gt; UpdateConnectionsBillingModeAsResult(UpdateConnectionsBillingModeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5375,6 +7365,29 @@ catch (ApiException<CreateResiliencyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResiliencyGroupApi.CreateResiliencyGroupAsResult(new CreateResiliencyGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetAwsDirectConnectResiliencyGroupApi.OvertureServiceCreateResiliencyGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5393,6 +7406,8 @@ catch (ApiException<CreateResiliencyGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[CreateResiliencyGroupError](src/AmazonDirectConnect/Errors/CreateResiliencyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateResiliencyGroupError&gt;&gt; CreateResiliencyGroupAsResult(CreateResiliencyGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5443,6 +7458,29 @@ catch (ApiException<DeleteResiliencyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResiliencyGroupApi.DeleteResiliencyGroupAsResult(new DeleteResiliencyGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetDeleteResiliencyGroup.OvertureServiceDeleteResiliencyGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5461,6 +7499,8 @@ catch (ApiException<DeleteResiliencyGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[DeleteResiliencyGroupError](src/AmazonDirectConnect/Errors/DeleteResiliencyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteResiliencyGroupError&gt;&gt; DeleteResiliencyGroupAsResult(DeleteResiliencyGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5511,6 +7551,29 @@ catch (ApiException<GetResiliencyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResiliencyGroupApi.GetResiliencyGroupAsResult(new GetResiliencyGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetGetResiliencyGroup.OvertureServiceGetResiliencyGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5529,6 +7592,8 @@ catch (ApiException<GetResiliencyGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[GetResiliencyGroupError](src/AmazonDirectConnect/Errors/GetResiliencyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetResiliencyGroupError&gt;&gt; GetResiliencyGroupAsResult(GetResiliencyGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5579,6 +7644,29 @@ catch (ApiException<ListResiliencyGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResiliencyGroupApi.ListResiliencyGroupsAsResult(new ListResiliencyGroupsOperationRequest
+{
+    XAmzTarget = XAmzTargetListResiliencyGroups.OvertureServiceListResiliencyGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5597,6 +7685,8 @@ catch (ApiException<ListResiliencyGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[ListResiliencyGroupsError](src/AmazonDirectConnect/Errors/ListResiliencyGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListResiliencyGroupsError&gt;&gt; ListResiliencyGroupsAsResult(ListResiliencyGroupsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5647,6 +7737,29 @@ catch (ApiException<UpdateResiliencyGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ResiliencyGroupApi.UpdateResiliencyGroupAsResult(new UpdateResiliencyGroupOperationRequest
+{
+    XAmzTarget = XAmzTargetUpdateResiliencyGroup.OvertureServiceUpdateResiliencyGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5665,6 +7778,8 @@ catch (ApiException<UpdateResiliencyGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDirectConnect/Core/Exceptions/ApiException.cs)&lt;[UpdateResiliencyGroupError](src/AmazonDirectConnect/Errors/UpdateResiliencyGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateResiliencyGroupError&gt;&gt; UpdateResiliencyGroupAsResult(UpdateResiliencyGroupOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
